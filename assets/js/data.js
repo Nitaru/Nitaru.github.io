@@ -91,14 +91,14 @@ window.DATA = {
         "Traefik ingress, a Helm chart, HPA autoscaling, zero-downtime rollouts, hardened pods, a Redis StatefulSet and default-deny NetworkPolicies enforced by Calico. On top of that: Prometheus and Grafana with SLO burn-rate alerts, Trivy scans that fail CI, Kyverno admission policies, and Argo CD deploying the app from Git. One script builds all of it; smoke tests and CI check it in both install modes.",
       skills: ["Kubernetes", "Helm", "Argo CD", "Prometheus", "Kyverno", "Trivy", "Calico", "Traefik", "Docker", "GitHub Actions"],
       metrics: [
-        ["55 / 55", "requests succeeded while every pod was replaced"],
+        ["62 / 62", "requests returned 200 while every pod was replaced (the demo fails on any other status)"],
         ["2 → 8", "replicas in 68 s under load, back to 2 in 5 min once it stopped"],
-        ["35", "smoke-test assertions"],
+        ["38", "smoke-test assertions"],
         ["29 → 0", "HIGH and CRITICAL image CVE findings after the first Trivy scan"],
         ["602 → 0", "failed product requests during a 45 s Redis outage, before and after a chaos experiment found the flaw"],
       ],
       lesson:
-        "The chart keeps the Redis password across upgrades with Helm's lookup, but Argo CD renders with helm template, which cannot read the cluster, so every sync would have invented a new password. I told Argo to ignore that one field and checked it by hashing the password across two real Git-driven syncs. My first test of this was wrong too: it silently dropped the sync option I was testing.",
+        "The chart kept the Redis password across upgrades with Helm's lookup, but Argo CD renders with helm template, which cannot read the cluster, so every sync would have invented a new password. My first fix told Argo to ignore that one field, checked by hashing the password across two real Git-driven syncs (my first test of that was wrong too: it silently dropped the sync option I was testing). That was a workaround, so now the External Secrets Operator generates the password once and the chart ships none.",
       diagram: "k8s",
     },
     {
@@ -170,7 +170,7 @@ window.DATA = {
       },
       {
         id: "kubernetes", brand: "#326CE5", title: "Kubernetes Hands-On", why: "Then this, for depth",
-        story: "A platform built in layers: ingress, autoscaling, SLO alerts, image scanning, admission policies and GitOps. Start at the proof: 55 of 55 requests succeeded while every pod was replaced, and a password bug I only found by checking two real Git-driven syncs.",
+        story: "A platform built in layers: ingress, autoscaling, SLO alerts, image scanning, admission policies and GitOps. Start at the proof: a chaos experiment that found a real flaw (602 failed requests, fixed to 0), and a password bug I only found by checking two real Git-driven syncs.",
         read: [["Prove it", "https://github.com/Nitaru/Kubernetes-Hands-On#prove-it"], ["GitOps", "https://github.com/Nitaru/Kubernetes-Hands-On#gitops"]],
       },
       {
@@ -193,7 +193,7 @@ window.DATA = {
         { id: "u", t: "Browser", x: 10, y: 95, w: 90, h: 44, d: "Anyone with the URL. Requests enter on a published host port." },
         { id: "i", t: "Traefik", x: 150, y: 95, w: 100, h: 44, d: "Ingress controller, two replicas. Routes by hostname and is the only thing allowed to call the API." },
         { id: "a", t: "shop-api ×2–8", x: 310, y: 95, w: 130, h: 44, d: "Node.js API. Separate startup, readiness and liveness probes, graceful SIGTERM, spread across nodes, non-root with a read-only filesystem." },
-        { id: "r", t: "Redis", x: 520, y: 95, w: 100, h: 44, d: "StatefulSet with a PersistentVolumeClaim. The password comes from a Secret generated once by Helm." },
+        { id: "r", t: "Redis", x: 520, y: 95, w: 100, h: 44, d: "StatefulSet with a PersistentVolumeClaim. Under Argo CD its password is generated once by the External Secrets Operator; the chart ships none." },
         { id: "h", t: "HPA", x: 330, y: 12, w: 90, h: 38, d: "Scales the API on CPU from 2 to 8 replicas. Scale-up is fast, scale-down is gradual." },
         { id: "m", t: "metrics-server", x: 450, y: 12, w: 120, h: 38, d: "Feeds CPU numbers to the HPA and to kubectl top." },
         { id: "g", t: "Argo CD", x: 170, y: 12, w: 100, h: 38, d: "Keeps the shop namespace equal to Git with automated sync, prune and self-heal. A NetworkPolicy deleted by hand comes back within seconds, and a commit is deployed without anyone running helm or kubectl." },
