@@ -58,6 +58,7 @@ window.DATA = {
     { n: "CCNA", g: "Networking", l: "learning" },
     { n: "Bash", g: "Automation & IaC", l: "work" },
     { n: "Ansible", g: "Automation & IaC", l: "built" },
+    { n: "Molecule", g: "Automation & IaC", l: "built" },
     { n: "Terraform", g: "Automation & IaC", l: "built" },
     { n: "Git", g: "Automation & IaC", l: "work" },
     { n: "Docker", g: "Containers & orchestration", l: "built" },
@@ -88,12 +89,12 @@ window.DATA = {
       tagline: "A production-style platform on a local 3-node cluster",
       repo: "https://github.com/Nitaru/Kubernetes-Hands-On",
       summary:
-        "Traefik ingress, a Helm chart, HPA autoscaling, zero-downtime rollouts, hardened pods, a Redis StatefulSet and default-deny NetworkPolicies enforced by Calico. On top of that: Prometheus and Grafana with SLO burn-rate alerts, Trivy scans that fail CI, Kyverno admission policies, and Argo CD deploying the app from Git. One script builds all of it; smoke tests and CI check it in both install modes.",
+        "Traefik ingress, a Helm chart, HPA autoscaling, zero-downtime rollouts, hardened pods, a Redis StatefulSet and default-deny NetworkPolicies enforced by Calico. On top of that: Prometheus and Grafana with SLO burn-rate alerts, Trivy scans that fail CI, Kyverno admission policies, and Argo CD deploying the app from Git. One script builds all of it, and its smoke checks run against it in CI in both install modes (39 in the GitOps one). Then measured experiments, each with its predictions written first: chaos tests and a postmortem, canary releases with Argo Rollouts, a restore drill, a load test, and an availability SLI at the ingress.",
       skills: ["Kubernetes", "Helm", "Argo CD", "Prometheus", "Kyverno", "Trivy", "Calico", "Traefik", "Docker", "GitHub Actions"],
       metrics: [
-        ["62 / 62", "requests returned 200 while every pod was replaced (the demo fails on any other status)"],
+        ["62 / 62", "requests returned 200 while every pod was replaced"],
         ["2 → 8", "replicas in 68 s under load, back to 2 in 5 min once it stopped"],
-        ["38", "smoke-test assertions"],
+        ["99% vs 0", "errors users saw vs errors the app's own SLO counted, with every pod gone"],
         ["29 → 0", "HIGH and CRITICAL image CVE findings after the first Trivy scan"],
         ["602 → 0", "failed product requests during a 45 s Redis outage, before and after a chaos experiment found the flaw"],
       ],
@@ -128,8 +129,8 @@ window.DATA = {
       tagline: "A hardened bastion, VPN and private server, all built by Ansible",
       repo: "https://github.com/Nitaru/Linux-Hands-On",
       summary:
-        "Two Ubuntu VMs configured only by Ansible: key-only SSH, UFW, fail2ban, a bastion with ProxyJump, a WireGuard VPN with NAT, and a SHA-256 file integrity checker on a systemd timer. It merges five roadmap.sh projects into one environment.",
-      skills: ["Linux", "Ansible", "systemd", "WireGuard", "fail2ban / UFW", "Bash"],
+        "Two Ubuntu VMs configured only by Ansible: key-only SSH, UFW, fail2ban, a bastion with ProxyJump, a WireGuard VPN with NAT, and a SHA-256 file integrity checker on a systemd timer that also watches accounts, sudoers and SSH keys. Molecule runs the roles that need no VM in a systemd container in CI, including tamper tests. It merges five roadmap.sh projects into one environment.",
+      skills: ["Linux", "Ansible", "Molecule", "systemd", "WireGuard", "fail2ban / UFW", "Bash"],
       metrics: [
         ["42", "security checks in the verify script"],
         ["0", "changes on the second Ansible run"],
@@ -146,11 +147,11 @@ window.DATA = {
       tagline: "Four classic DevOps projects, each runnable with Docker Compose",
       repo: "https://github.com/Nitaru/Nitaru_DevOps_Shenanigans",
       summary:
-        "Service discovery with Consul, a five-service Docker app built with best practices, zero-downtime blue-green deployments with CI/CD, and a full Prometheus, Grafana and Loki monitoring stack with custom exporters and alerting. Each project has a test that builds it and checks what its README claims, including a real alert firing and resolving.",
+        "Service discovery with Consul, a five-service Docker app built with best practices, zero-downtime blue-green deployments with CI/CD, and a full Prometheus, Grafana and Loki monitoring stack with custom exporters and alerting. Each project has a test that builds it and checks the main claims of its README, including a real alert firing and resolving, and each README says what is not tested.",
       skills: ["Docker", "Consul", "Nginx", "GitHub Actions", "Prometheus", "Grafana", "Loki", "Bash", "Node.js"],
       metrics: [
         ["4", "self-contained projects"],
-        ["83", "end-to-end checks across three of them, plus a zero-downtime test for the fourth"],
+        ["85", "end-to-end checks across three of them, plus a zero-downtime test for the fourth"],
       ],
       parts: [
         ["Service Discovery", "Consul registry, health checks, a gateway that load-balances healthy instances."],
@@ -180,7 +181,7 @@ window.DATA = {
       },
       {
         id: "devops", brand: "#2496ED", title: "DevOps Hands-On", why: "For breadth",
-        story: "Four smaller projects, each runnable with Docker Compose: service discovery, a five-service app, blue-green deployment and a monitoring stack. Three have end-to-end test scripts (83 checks between them) and the fourth has a zero-downtime test.",
+        story: "Four smaller projects, each runnable with Docker Compose: service discovery, a five-service app, blue-green deployment and a monitoring stack. Three have end-to-end test scripts (85 checks between them) and the fourth has a zero-downtime test.",
         read: [["Tests", "https://github.com/Nitaru/Nitaru_DevOps_Shenanigans#tests"]],
       },
     ],
@@ -197,7 +198,7 @@ window.DATA = {
         { id: "h", t: "HPA", x: 330, y: 12, w: 90, h: 38, d: "Scales the API on CPU from 2 to 8 replicas. Scale-up is fast, scale-down is gradual." },
         { id: "m", t: "metrics-server", x: 450, y: 12, w: 120, h: 38, d: "Feeds CPU numbers to the HPA and to kubectl top." },
         { id: "g", t: "Argo CD", x: 170, y: 12, w: 100, h: 38, d: "Keeps the shop namespace equal to Git with automated sync, prune and self-heal. A NetworkPolicy deleted by hand comes back within seconds, and a commit is deployed without anyone running helm or kubectl." },
-        { id: "p", t: "Prometheus", x: 590, y: 12, w: 110, h: 38, d: "Scrapes the API through a ServiceMonitor, with Grafana and Alertmanager. Two SLOs (99% of requests not 5xx, 95% under 500 ms) alert on multiwindow burn rates, and the dashboard ships as code with the chart." },
+        { id: "p", t: "Prometheus", x: 590, y: 12, w: 110, h: 38, d: "Scrapes the API and Traefik through ServiceMonitors, with Grafana and Alertmanager. Two SLOs (99% of requests not 5xx, 95% under 500 ms) alert on multiwindow burn rates; availability is measured both by the app and at the ingress. The dashboard ships as code with the chart." },
         { id: "k", t: "Kyverno", x: 10, y: 190, w: 110, h: 40, d: "Admission policies for the shop namespace: pods that are not hardened, use :latest or have no limits are refused at kubectl apply, and the same rules protect Deployments." },
         { id: "c", t: "Calico enforces default-deny NetworkPolicies", x: 150, y: 190, w: 470, h: 40, d: "kind's default CNI ignores NetworkPolicies, so Calico replaces it. Only ingress to API and API to Redis (plus DNS) are allowed.", band: true },
       ],
@@ -224,7 +225,7 @@ window.DATA = {
         { id: "a", t: "Admin, one IP", x: 10, y: 150, w: 100, h: 44, d: "The only address allowed to SSH in. The module refuses 0.0.0.0/0." },
         { id: "b", t: "Bastion", x: 170, y: 150, w: 100, h: 44, d: "Key-only SSH, no root login, fail2ban. The web tier accepts SSH only from this security group." },
         { id: "n", t: "NAT gateway", x: 590, y: 95, w: 110, h: 44, d: "Outbound-only internet for the private instances, for package installs. One gateway to keep the demo cheap." },
-        { id: "f", t: "Flow logs · S3 remote state with locking · Checkov and tflint in CI", x: 170, y: 205, w: 530, h: 34, d: "Flow logs go to CloudWatch for a year. State lives in a versioned, encrypted bucket. CI runs fmt, validate, Checkov and tflint on every push.", band: true },
+        { id: "f", t: "Flow logs · S3 remote state with locking · Checkov and tflint in CI", x: 170, y: 205, w: 530, h: 34, d: "Flow logs go to CloudWatch for a year. State lives in a versioned, encrypted bucket. CI runs fmt, validate, Checkov, tflint and 17 offline module tests on every push.", band: true },
       ],
       edges: [["u", "l"], ["l", "w"], ["a", "b"], ["b", "w"], ["w", "n"]],
     },
