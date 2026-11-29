@@ -116,7 +116,7 @@ window.DATA = {
         ["37", "resources applied, then destroyed in 1m42s"],
         ["11 / 11", "checks passed against the live stack, alarms included"],
         ["102 s", "to restore capacity after I killed an instance"],
-        ["17 s", "for an alarm to fire after I broke every web instance"],
+        ["6 / 6", "alarm emails delivered after I found every one had been silently dropped"],
         ["5.2%", "of requests failed during that recovery"],
       ],
       lesson:
@@ -185,7 +185,7 @@ window.DATA = {
     steps: [
       {
         id: "aws", brand: "#7B42BC", title: "AWS Terraform Hands-On", why: "Read this first",
-        story: "The smallest complete story: a real AWS stack applied, checked from outside (11 of 11 checks), broken on purpose by killing an instance, and destroyed with nothing left. It also shows me catching my own bad test, a check that could never fail.",
+        story: "The smallest complete story: a real AWS stack applied, checked from outside (11 of 11 checks), broken on purpose by killing an instance, and destroyed with nothing left. It also shows me catching my own bad test, a check that could never fail, and alarms that had never reached anyone until I subscribed a real email.",
         read: [["Measured results", "https://github.com/Nitaru/AWS-Terraform-Hands-On#measured-results"], ["What went wrong", "https://github.com/Nitaru/AWS-Terraform-Hands-On#things-that-went-wrong-and-what-they-taught-me"]],
       },
       {
