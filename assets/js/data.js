@@ -110,7 +110,7 @@ window.DATA = {
       tagline: "A VPC, a hardened bastion and an Auto Scaling web tier, applied, tested and destroyed",
       repo: "https://github.com/Nitaru/AWS-Terraform-Hands-On",
       summary:
-        "Terraform modules for a VPC with public and private subnets, a bastion limited to one admin address, and Auto Scaling web servers behind an Application Load Balancer. Remote state in S3, Checkov, tflint and 17 offline module tests in CI, CloudWatch alarms proven by breaking the service on purpose, applied to a real account, verified from outside, then destroyed with nothing left behind.",
+        "Terraform modules for a VPC with public and private subnets, a bastion limited to one admin address, and Auto Scaling web servers behind an Application Load Balancer. Remote state in S3, Checkov, tflint and 20 offline module tests in CI, CloudWatch alarms proven by breaking the service on purpose, applied to a real account, verified from outside, then destroyed with nothing left behind.",
       skills: ["Terraform", "AWS", "Checkov", "GitHub Actions", "Linux", "Bash", "fail2ban / UFW"],
       metrics: [
         ["37", "resources applied, then destroyed in 1m42s"],
@@ -244,7 +244,7 @@ window.DATA = {
         { id: "a", t: "Admin, one IP", x: 10, y: 150, w: 100, h: 44, d: "The only address allowed to SSH in. The module refuses 0.0.0.0/0." },
         { id: "b", t: "Bastion", x: 170, y: 150, w: 100, h: 44, d: "Key-only SSH, no root login, fail2ban. The web tier accepts SSH only from this security group." },
         { id: "n", t: "NAT gateway", x: 590, y: 95, w: 110, h: 44, d: "Outbound-only internet for the private instances, for package installs. One gateway to keep the demo cheap." },
-        { id: "f", t: "Flow logs · S3 remote state with locking · Checkov and tflint in CI", x: 170, y: 205, w: 530, h: 34, d: "Flow logs go to CloudWatch for a year. State lives in a versioned, encrypted bucket. CI runs fmt, validate, Checkov, tflint and 17 offline module tests on every push.", band: true },
+        { id: "f", t: "Flow logs · S3 remote state with locking · Checkov and tflint in CI", x: 170, y: 205, w: 530, h: 34, d: "Flow logs go to CloudWatch for a year. State lives in a versioned, encrypted bucket. CI runs fmt, validate, Checkov, tflint and 20 offline module tests on every push.", band: true },
       ],
       edges: [["u", "l"], ["l", "w"], ["a", "b"], ["b", "w"], ["w", "n"]],
     },
