@@ -34,7 +34,7 @@ window.DATA = {
       when: "Graduating 2027",
       title: "BSc, Computer Science",
       org: "Ilia State University · Tbilisi",
-      points: ["Studying alongside full-time work. Currently working toward RHCSA and CCNA."],
+      points: ["Studying alongside full-time work. Certifications in this order: AWS Solutions Architect, then RHCSA, then CKAD."],
     },
   ],
   principles: [
@@ -55,7 +55,6 @@ window.DATA = {
     { n: "Open vSwitch", g: "Networking", l: "work" },
     { n: "VLANs & bonds", g: "Networking", l: "work" },
     { n: "WireGuard", g: "Networking", l: "built" },
-    { n: "CCNA", g: "Networking", l: "learning" },
     { n: "Bash", g: "Automation & IaC", l: "work" },
     { n: "Ansible", g: "Automation & IaC", l: "built" },
     { n: "Molecule", g: "Automation & IaC", l: "built" },
@@ -79,7 +78,9 @@ window.DATA = {
     { n: "Kyverno", g: "Security", l: "built" },
     { n: "Python", g: "Languages", l: "learning" },
     { n: "Node.js", g: "Languages", l: "built" },
+    { n: "AWS Solutions Architect", g: "Certifications", l: "learning" },
     { n: "RHCSA", g: "Certifications", l: "learning" },
+    { n: "CKAD", g: "Certifications", l: "learning" },
   ],
   projects: [
     {
