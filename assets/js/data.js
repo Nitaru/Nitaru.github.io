@@ -161,6 +161,24 @@ window.DATA = {
       ],
     },
   ],
+  postmortems: {
+    intro: "Cases from my production support work, written up like the lab postmortem: what broke, how I found it, the dead ends (mine included) and what changed. Anonymised; the numbers are as recorded at the time.",
+    all: "https://github.com/Nitaru/Nitaru.github.io/blob/main/postmortems/README.md",
+    items: [
+      { brand: "#5B90F0", kind: "Read past the error", title: "Live migration failing after an upgrade",
+        story: "\"Operation not permitted\" hid a QEMU message one layer down: a backup bitmap on a read-only CD-ROM volume that migration did not skip. Proved with the VMs that migrated fine, worked around, escalated with the exact code path.",
+        url: "https://github.com/Nitaru/Nitaru.github.io/blob/main/postmortems/01-live-migration-readonly-bitmap.md" },
+      { brand: "#E5534B", kind: "Security triage from evidence", title: "\"Suspicious PowerShell\" that was the platform",
+        story: "Encoded PowerShell alarmed a customer's antivirus. The parent process (the guest agent), the decoded read-only scripts and an hourly fixed-minute pattern pointed to a built-in inventory feature, not an attacker.",
+        url: "https://github.com/Nitaru/Nitaru.github.io/blob/main/postmortems/02-powershell-alerts-guest-agent.md" },
+      { brand: "#C9A227", kind: "Judgement under pressure", title: "A production upgrade deadlocked by an MTU fix",
+        story: "Releasing nodes mid-upgrade to fix a jumbo-frame mismatch left the cluster unable to finish or roll back. I argued against \"just restart it\", and turned R&D's patch into a step-by-step procedure with stop conditions and a rollback.",
+        url: "https://github.com/Nitaru/Nitaru.github.io/blob/main/postmortems/03-upgrade-deadlock-mtu.md" },
+      { brand: "#3FB950", kind: "Prove it is the only cause", title: "A security group that could not be deleted",
+        story: "The CLI could not filter ports by security group, so I checked all 165 ports and proved one orphan port, left by a deleted VM, was the only blocker. Deleting it also cleared a recurring alert.",
+        url: "https://github.com/Nitaru/Nitaru.github.io/blob/main/postmortems/04-orphan-port-security-group.md" },
+    ],
+  },
   startHere: {
     intro: "Short on time? Read these in this order. Each one runs from a single command, has a test or demo that can fail, and says what it does not cover.",
     steps: [

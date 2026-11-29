@@ -57,6 +57,17 @@
     $("start-steps").appendChild(li);
   });
 
+  /* ---------- postmortems ---------- */
+  $("pm-intro").textContent = D.postmortems.intro;
+  $("pm-all").href = D.postmortems.all;
+  D.postmortems.items.forEach(function (pm) {
+    var li = el("li", { class: "start-step" },
+      el("div", {}, el("p", { class: "start-why" }, pm.kind), el("h3", {}, pm.title), el("p", {}, pm.story),
+        el("div", { class: "start-links" }, el("a", { href: pm.url, target: "_blank", rel: "noopener noreferrer" }, "Read the postmortem ↗"))));
+    li.style.setProperty("--brand", pm.brand);
+    $("pm-list").appendChild(li);
+  });
+
   /* ---------- skills + project filter ---------- */
   var active = null;
   var chipEls = [];
