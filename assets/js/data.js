@@ -110,7 +110,7 @@ window.DATA = {
       tagline: "A VPC, a hardened bastion and an Auto Scaling web tier, applied, tested and destroyed",
       repo: "https://github.com/Nitaru/AWS-Terraform-Hands-On",
       summary:
-        "Terraform modules for a VPC with public and private subnets, a bastion limited to one admin address, and Auto Scaling web servers behind an Application Load Balancer. Remote state in S3, Checkov, tflint and 21 offline module tests in CI, CloudWatch alarms proven by breaking the service on purpose, applied to a real account, verified from outside, then destroyed with nothing left behind.",
+        "Terraform modules for a VPC with public and private subnets, a bastion limited to one admin address, and Auto Scaling web servers behind an Application Load Balancer. Remote state in S3, Checkov, tflint and 21 offline module tests in CI, CloudWatch alarms proven by breaking the service on purpose (which caught a bug that had silently dropped every alarm email), a real terraform plan and an Infracost price on every pull request through GitHub OIDC with no stored keys, applied to a real account, verified from outside, then destroyed with nothing left behind.",
       skills: ["Terraform", "AWS", "Checkov", "GitHub Actions", "Linux", "Bash", "fail2ban / UFW"],
       metrics: [
         ["37", "resources applied, then destroyed in 1m42s"],
