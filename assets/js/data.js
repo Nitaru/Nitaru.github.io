@@ -77,7 +77,7 @@ window.DATA = {
     { n: "Trivy", g: "Security", l: "built" },
     { n: "Kyverno", g: "Security", l: "built" },
     { n: "Go", g: "Languages", l: "built" },
-    { n: "Python", g: "Languages", l: "learning" },
+    { n: "Python", g: "Languages", l: "built" },
     { n: "Node.js", g: "Languages", l: "built" },
     { n: "AWS Solutions Architect", g: "Certifications", l: "learning" },
     { n: "RHCSA", g: "Certifications", l: "learning" },
@@ -141,6 +141,24 @@ window.DATA = {
       ],
       lesson:
         "My matching passed every unit test and was still wrong twice on the first live run: the provider stores a key pair's ARN with its name while AWS uses its key-... ID, and an instance's root volume carries the stack's tags without being a resource of its own. Both are now rules with tests. After destroying the stack, the same tool reported 12 orphans that no longer existed: the Tagging API kept listing deleted EC2 resources, all 12 for 70 minutes and 8 still at 90. The README says not to run it within 1.5 hours of a destroy.",
+    },
+    {
+      id: "logtriage",
+      brand: "#3776AB",
+      title: "logtriage",
+      tagline: "A Python CLI for the first twenty minutes of an incident",
+      repo: "https://github.com/Nitaru/logtriage",
+      summary:
+        "The first pass of every case in my day job is the same: open a multi-gigabyte problem report and grep for the usual suspects. logtriage does that pass. It streams a directory of Linux logs (journal exports, syslog, dmesg, gzip included) in constant memory, matches 20 known failure patterns kept as data in a TOML file, and splits them into what the logs prove happened and what they only suggest, each with what to check next, plus a timeline. Text for a terminal, Markdown for a ticket, JSON for scripts. Standard library only, 99 tests, strict mypy.",
+      skills: ["Python", "Linux", "GitHub Actions"],
+      metrics: [
+        ["2 / 2", "real events found in a real kernel log after causing an OOM kill and a crash on purpose"],
+        ["0", "findings on the same kernel's healthy log (596 lines)"],
+        ["241 s → 25 s", "to scan 1 GB, after replacing one big regex with a literal prefilter (23 MB of memory)"],
+        ["20", "rules, each tested against real-world wording and against healthy lines that look similar"],
+      ],
+      lesson:
+        "The live test on a real kernel caught the OOM kill but missed the crash. That VM runs arm64, which logs a crash as 'unhandled exception', and my rule only knew x86's 'segfault at', so it would have missed every crash on ARM servers too. The real line is now a test case, and the whole real log runs in CI.",
     },
     {
       id: "linux",
