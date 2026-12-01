@@ -2,7 +2,7 @@
 window.DATA = {
   name: "Nika Tolordava",
   short: "Nika",
-  role: "Cloud Infrastructure Engineer · Kubernetes, GitOps, Terraform, Ansible",
+  role: "Cloud Infrastructure Engineer · Kubernetes, GitOps, Terraform, Python",
   place: "Tbilisi, Georgia",
   email: "nikoloztolordava10@gmail.com",
   links: {
