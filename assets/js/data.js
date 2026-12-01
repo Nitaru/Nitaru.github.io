@@ -2,7 +2,7 @@
 window.DATA = {
   name: "Nika Tolordava",
   short: "Nika",
-  role: "Support Engineer (L2) · moving into Linux, infrastructure and SRE",
+  role: "Cloud Infrastructure Engineer · Kubernetes, GitOps, Terraform, Ansible",
   place: "Tbilisi, Georgia",
   email: "nikoloztolordava10@gmail.com",
   links: {
@@ -22,7 +22,7 @@ window.DATA = {
   experience: [
     {
       when: "Mar 2026 – now",
-      title: "Support Engineer (L2)",
+      title: "L2 Technical Support Engineer",
       org: "Virtuozzo · Tbilisi",
       points: [
         "Investigate incidents on production cloud and storage clusters: logs, services, kernel messages, hardware health and networking.",
@@ -76,6 +76,7 @@ window.DATA = {
     { n: "Checkov", g: "Security", l: "built" },
     { n: "Trivy", g: "Security", l: "built" },
     { n: "Kyverno", g: "Security", l: "built" },
+    { n: "Go", g: "Languages", l: "built" },
     { n: "Python", g: "Languages", l: "learning" },
     { n: "Node.js", g: "Languages", l: "built" },
     { n: "AWS Solutions Architect", g: "Certifications", l: "learning" },
@@ -113,7 +114,7 @@ window.DATA = {
         "Terraform modules for a VPC with public and private subnets, a bastion limited to one admin address, and Auto Scaling web servers behind an Application Load Balancer. Remote state in S3, Checkov, tflint and 21 offline module tests in CI, CloudWatch alarms proven by breaking the service on purpose (which caught a bug that had silently dropped every alarm email), a real terraform plan and an Infracost price on every pull request through GitHub OIDC with no stored keys, applied to a real account, verified from outside, then destroyed with nothing left behind.",
       skills: ["Terraform", "AWS", "Checkov", "GitHub Actions", "Linux", "Bash", "fail2ban / UFW"],
       metrics: [
-        ["37", "resources applied, then destroyed in 1m42s"],
+        ["46", "resources applied, then destroyed in 2m54s"],
         ["11 / 11", "checks passed against the live stack, alarms included"],
         ["102 s", "to restore capacity after I killed an instance"],
         ["6 / 6", "alarm emails delivered after I found every one had been silently dropped"],
@@ -122,6 +123,24 @@ window.DATA = {
       lesson:
         "My first check for \"web servers have no public IP\" could never fail: the query dropped null values, so the loop ran zero times and passed. I rewrote it to require the instances it expects. The recovery test also showed the stack heals but is not zero-downtime when an instance dies abruptly, and the README says so.",
       diagram: "aws",
+    },
+    {
+      id: "tfdrift",
+      brand: "#00ADD8",
+      title: "tfdrift",
+      tagline: "A Go CLI that finds AWS resources Terraform does not know about",
+      repo: "https://github.com/Nitaru/tfdrift",
+      summary:
+        "An interrupted terraform apply in the AWS project left a NAT gateway that never reached the state file: it billed by the hour and destroy would never have removed it. tfdrift makes that check explicit. It reads one or more state files, asks the Resource Groups Tagging API for every resource carrying the project's tag (one read-only permission, every service, paginated), and reports the ones no state accounts for. Exit codes separate \"drift found\" from \"the tool broke\", so CI can fail on it. Table tests cover each matching rule, a fake API covers pagination, and the CLI is tested end to end without AWS.",
+      skills: ["Go", "AWS", "Terraform", "GitHub Actions"],
+      metrics: [
+        ["46", "resources in the live stack it was checked against"],
+        ["2", "false orphans the first live run exposed, fixed with tests"],
+        ["1 / 1", "orphaned NAT gateway caught when the original bug was replayed"],
+        ["90+ min", "that deleted EC2 resources kept appearing as orphans after a destroy, measured"],
+      ],
+      lesson:
+        "My matching passed every unit test and was still wrong twice on the first live run: the provider stores a key pair's ARN with its name while AWS uses its key-... ID, and an instance's root volume carries the stack's tags without being a resource of its own. Both are now rules with tests. After destroying the stack, the same tool reported 12 orphans that no longer existed: the Tagging API kept listing deleted EC2 resources, all 12 for 70 minutes and 8 still at 90. The README says not to run it within 1.5 hours of a destroy.",
     },
     {
       id: "linux",
@@ -187,6 +206,11 @@ window.DATA = {
         id: "aws", brand: "#7B42BC", title: "AWS Terraform Hands-On", why: "Read this first",
         story: "The smallest complete story: a real AWS stack applied, checked from outside (11 of 11 checks), broken on purpose by killing an instance, and destroyed with nothing left. It also shows me catching my own bad test, a check that could never fail, and alarms that had never reached anyone until I subscribed a real email.",
         read: [["Measured results", "https://github.com/Nitaru/AWS-Terraform-Hands-On#measured-results"], ["What went wrong", "https://github.com/Nitaru/AWS-Terraform-Hands-On#things-that-went-wrong-and-what-they-taught-me"]],
+      },
+      {
+        id: "tfdrift", brand: "#00ADD8", title: "tfdrift", why: "What came out of it",
+        story: "The AWS project's worst mistake, an orphaned NAT gateway, turned into a Go tool that finds such resources. Its first live run proved my own matching wrong twice; read how, and what it still cannot see.",
+        read: [["Results", "https://github.com/Nitaru/tfdrift#results-measured-2026-12-01-against-my-aws-account"], ["Blind spots", "https://github.com/Nitaru/tfdrift#what-is-not-tested-and-known-blind-spots"]],
       },
       {
         id: "kubernetes", brand: "#326CE5", title: "Kubernetes Hands-On", why: "Then this, for depth",
